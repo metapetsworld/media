@@ -1,0 +1,519 @@
+{
+"common": {
+"brand": "META PETS · WORLD HAPPINESS ACADEMY",
+"wb_kind": "WORKBOOK & ARTBOOK",
+"gd_kind": "FACILITATOR GUIDE",
+"tale": "TALE",
+"production": "A WORLD HAPPINESS FOUNDATION PRODUCTION · UNLOCKING YOUR LIGHT WITHIN",
+"foot_wb": "FELICIA'S TALES · WORKBOOK & ARTBOOK",
+"foot_gd": "FELICIA'S TALES · FACILITATOR GUIDE",
+"welcome_k": "WELCOME",
+"welcome_t": "How to use this book",
+"welcome_p": "This book goes with one bedtime tale. It is for a child and a grown-up together, for a classroom, or for the child inside any adult.",
+"steps": [
+[
+"1 · WATCH",
+"Watch the tale together, or read the story page aloud. About {min} minutes."
+],
+[
+"2 · FEEL",
+"Find the feeling in the body before you talk about it. {body}"
+],
+[
+"3 · PLAY",
+"Do the practice, sing the song, colour the page. Play is how the lesson stays."
+],
+[
+"4 · SHARE",
+"Tell one person who loves you. A feeling that is shared gets smaller."
+]
+],
+"need_k": "YOU WILL NEED",
+"need": [
+"Colours, and a pencil.",
+"Ten quiet minutes and a soft voice.",
+"The tale and its song (QR codes on the last page).",
+"No right answers. Every answer in this book is welcome."
+],
+"belongs": "This book belongs to",
+"today": "Today I feel",
+"disclaimer": "This book is for learning and everyday care. It does not replace professional help. If a child seems stuck in hiding, sadness or fear for many days, talk with a teacher, a paediatrician or a psychologist.",
+"feeling_k": "TONIGHT'S FEELING",
+"shadow": "SHADOW",
+"gift": "GIFT",
+"essence": "ESSENCE",
+"wounds_k": "WHERE IT COMES FROM · THE SIX WOUNDS",
+"research_k": "WHAT RESEARCH SAYS, IN PLAIN WORDS",
+"sources_note": "Sources are listed in the Facilitator Guide.",
+"story_k": "THE STORY",
+"friends_k": "THE FRIENDS IN THIS TALE",
+"friends_t": "Meet the friends",
+"friends_p": "Each Meta Pet carries a Shadow, a Gift and an Essence. These are the friends who carry this tale.",
+"sge": "Shadow {s} → Gift {g} → Essence {e}",
+"genekeys": "The Shadow, Gift and Essence language honours the Gene Keys of Richard Rudd, with gratitude.",
+"you_today_k": "AND YOU, TODAY?",
+"you_today": "Circle the friend you feel like today, and draw what your face looks like.",
+"practice_k": "THE PRACTICE",
+"alchemy_k": "FOR BIGGER HEARTS · THE FIVE-STEP ALCHEMY (2 MINUTES)",
+"alchemy": [
+"Name the Shadow, without judging it.",
+"Sense it in the body before the story.",
+"Ask what it protects: uncover the Gift.",
+"Touch the Essence it points to, for one breath.",
+"Choose one small action that honours it."
+],
+"grownup_k": "FOR THE GROWN-UP BESIDE THE CHILD",
+"draw_k": "DRAW IT",
+"q_k": "DRAW OR WRITE",
+"q_t": "Three questions",
+"talk_k": "TO TALK ABOUT TOGETHER",
+"art_k": "ARTBOOK",
+"colour": "Colour {name}",
+"next_k": "KEEP GOING",
+"next_t": "Next steps",
+"tonight": "TONIGHT",
+"week": "THIS WEEK",
+"deeper": "GO DEEPER",
+"course_k": "THE COURSE",
+"deeper_p": "Open the Map of Light at the {family} family to find the film chapters, cards and tools that work with it.",
+"course_p": "The complete Felicia's Tales course, with all twelve tales, lives in the World Happiness Academy library.",
+"qr": [
+"The tale",
+"The song",
+"Map of Light",
+"The course"
+],
+"song_k": "THE SONG",
+"song_p": "“{song}” closes the tale. Sing it after the practice. It is in the album Felicia's Tales on all platforms.",
+"copyright": "© World Happiness Foundation · Meta Pets · Felicia's Tales. Free to print and share for education and care, not for sale.",
+"gd_cover_p": "A 45-minute circle on {topic}. For teachers, parents, coaches and therapists.",
+"glance_k": "AT A GLANCE",
+"glance_t": "The session in one page",
+"forwhom_k": "FOR WHOM",
+"forwhom": "Children 4 to 10 in a group or one to one. Works with teenagers and adults using the five-step alchemy.",
+"time_k": "TIME",
+"time": "45 minutes. A 20-minute version: watch the tale, do the practice, sing the song.",
+"materials_k": "MATERIALS",
+"feeling2_k": "THE FEELING",
+"takehome_k": "WHAT CHILDREN (AND ADULTS) TAKE HOME",
+"system_k": "WHERE THIS TALE SITS IN THE SYSTEM",
+"plan_k": "SESSION PLAN",
+"plan_t": "45 minutes, step by step",
+"col_time": "TIME",
+"col_step": "STEP",
+"col_do": "WHAT YOU DO",
+"adapt_k": "ADAPTING IT",
+"questions_k": "QUESTIONS THAT OPEN",
+"questions_t": "Wondering together",
+"q_story": "ABOUT THE STORY",
+"q_us": "ABOUT US",
+"words_k": "WORDS THAT HELP, WORDS THAT HURT",
+"help": "Help:",
+"hurt": "Hurt:",
+"phone": "OPEN WITH YOUR PHONE",
+"space_k": "HOLDING THE SPACE",
+"space_t": "How to be {guide}",
+"do": "DO",
+"avoid": "AVOID",
+"safe_k": "SAFEGUARDING AND SCOPE",
+"after_k": "AFTER THE SESSION",
+"why_k": "WHY IT WORKS",
+"why_t": "The evidence behind the design",
+"refs_k": "REFERENCES"
+},
+"t11": {
+"n": 11,
+"title": "The Shell That Was Mended with Gold",
+"topic": "guilt, telling the truth and making things right",
+"min": "five",
+"body": "Hand on your chest, where the stone feels heavy.",
+"cover_sub": "When we break something: the heavy stone in the chest, the truth that is hard to say, and the gold that mends.",
+"feeling_t": "Guilt: “I broke it, so I'm bad”",
+"feeling_p": "When we break something, we feel a heavy stone in the chest. The stone is not bad. It is a little bell saying: something needs mending. The shadow is the voice that says, “You are bad, so hide.”",
+"sge": [
+[
+"Judgment. “I'm a bad bird.” I hide the pieces and judge myself.",
+"Integrity. I tell the truth, say sorry, and help to fix it.",
+"Perfection. Not “never breaking”: a whole shell, with gold where it broke."
+]
+],
+"recap": [
+"In the tale, The Healing Power of the Mind breaks its best friend's new shell with one leap too many. Nobody has seen, so it buries the three pieces and hides behind a dune. A small hard voice inside says, “You're a bad bird,” and the more it hides, the heavier the stone gets.",
+"A Universal Panacea curls out of a tide pool: “You made a mistake. You are not a mistake.” Under the sea and above the clouds, Healer gathers gold. Then, legs shaking, it tells the crab the truth. Together they fill every crack with gold, and the shell becomes more beautiful than before."
+],
+"wounds": "In Luis Miguel Gallardo's tables, the shadow Judgment sits in the aversion family, fed by the wound of Rejection; underneath it there is often guilt and shame. Healthy guilt says “I did something that hurt, and I can mend it”; shame says “I am bad”. The tale turns the second into the first.",
+"research": "Children feel healthy guilt from about three years old, and it moves them to repair. The risk is not feeling guilt, but feeling it without knowing how to make things right. Children forgive more easily when someone shows they are truly sorry.",
+"story_p": [
+"By the sea, where the sand is soft and the waves say “shhh”, lives a quick, bright bird with a pink and turquoise crest: The Healing Power of the Mind. Healer loves to jump. Hop, hop, leap! One evening its best friend, a very small hermit crab, leaves its new shell on a rock and goes for a swim. Healer picks it up to look, tries one leap with the shell on its beak... and the shell slips. Crack. Three pieces.",
+"Nobody has seen. So Healer buries the pieces in the sand and hops away behind a dune. When the little crab comes back, it searches everywhere, cold and shivering without its shell. Behind the dune, a small hard voice says, “You're a bad bird.” The more Healer hides, the heavier the stone in its chest gets.",
+"Out of a tide pool, ring after ring, comes A Universal Panacea. “You made a mistake. You are not a mistake. That heavy feeling is a little bell. It rings to say: something needs mending.” Down they go under the night waves, where lights drift like golden dust, and Healer leaps higher than the clouds to catch a little of a shooting star's golden trail.",
+"Back on the beach, legs shaking, Healer digs up the pieces. “I broke your shell. It was me. I hid it because I was scared. I'm sorry. I want to help fix it.” The crab is quiet, and sad. Then: “Thank you for telling me the truth. Let's fix it together.” Piece by piece, they fill every crack with gold. The shell is not the same as before. It is more beautiful. And the stone in Healer's chest is gone."
+],
+"quote": "“You are good, little one. Even on the days you make mistakes.”",
+"friends": [
+[
+"18",
+"The Healing Power of the Mind",
+"Judgment",
+"Integrity",
+"Perfection",
+"Breaks a shell, hides it, then finds the courage to tell the truth and mend it with gold."
+],
+[
+"4",
+"A Universal Panacea",
+"Intolerance",
+"Understanding",
+"Forgiveness",
+"Curls out of a tide pool: “You made a mistake. You are not a mistake.”"
+],
+[
+"54",
+"The Serpent's Path",
+"Greed",
+"Aspiration",
+"Ascension",
+"Shines on the shore at dusk, a visitor from the tale before."
+]
+],
+"practice_t": "“I made a mistake. I am not a mistake.”",
+"practice": [
+"Think of something that broke, or something you did that hurt.",
+"Put your hand on your chest, where the stone feels heavy. Say hello to it.",
+"Breathe in... and out. Say: “I made a mistake. I am not a mistake. I can make it better.”",
+"Think of one small way to help fix it.",
+"Tomorrow: tell the truth, say sorry, and help to mend it."
+],
+"grownup": [
+"Separate the deed from the child: “That hurt your friend” is about the deed; “You're naughty” is about the child. The first builds repair; the second builds hiding.",
+"When a child confesses, thank the truth before anything else. Then mend together. Punishing honesty teaches children to bury the pieces."
+],
+"draw": "Draw the stone in Healer's chest, and then draw it gone.",
+"qs": [
+"What did you break, or get wrong, that you remember? Draw it.",
+"Who could you tell the truth to? What would you say?",
+"Draw something you mended. Where would you put the gold?"
+],
+"talk": [
+"Why did the stone get heavier when Healer hid?",
+"What is the difference between “I made a mistake” and “I am a mistake”?",
+"Why was the mended shell more beautiful?"
+],
+"colour_name": "The Healing Power of the Mind",
+"colour_p": "Give Healer its pink and turquoise crest, and fill the cracks of the little shell with gold.",
+"colour_back": "Then draw, on the back of the page, something of yours you would mend with gold.",
+"family": "aversion",
+"tonight": "Watch the tale again and sing “I Am Not My Mistake”. Songs carry a practice into the body.",
+"week": "Make a family “gold jar”: each time someone tells the truth about a mistake, add a golden star. Mistakes mended, not hidden.",
+"song": "I Am Not My Mistake",
+"gd_feeling": "Guilt that turns into hiding: “I'm bad, so I'll hide.” Its medicine is the truth, a real sorry, and repair.",
+"materials": "The tale (~5 min), the song, one Workbook & Artbook per person, colours, a broken paper shape and gold paper or tape.",
+"takehome": [
+"Recognise the body signal of guilt: a heavy stone in the chest.",
+"Tell “I made a mistake” apart from “I am a mistake”.",
+"Tell the truth even when it is scary.",
+"Say a real sorry: what I did, how it hurt, what I will do.",
+"Repair with someone, not alone."
+],
+"system": [
+"Six Wounds: the shadow Judgment is in the aversion family, wound of Rejection, with guilt and shame often underneath. Meta Pets: 18 Judgment → Integrity → Perfection; 4 Intolerance → Understanding → Forgiveness; cameo 54 Greed → Aspiration → Ascension.",
+"ITM: the tale and practice are stage 2, Conscious Recognition; repairing together opens stage 3, Gift Discovery. FP20: it trains above all self-compassion, loosening the story “I am bad”. Deep roots belong in one-to-one work with a trained professional."
+],
+"plan": [
+[
+"0–5",
+"Arrive",
+"Sit in a circle. One slow breath out together. Agree the rule: every feeling is welcome here, and nobody has to speak."
+],
+[
+"5–8",
+"Go first",
+"Tell about a small mistake of your own: what broke, how it felt, and how you mended it."
+],
+[
+"8–15",
+"The tale",
+"Watch it or read the story page aloud. Do not explain it afterwards. Let a moment of quiet land."
+],
+[
+"15–23",
+"Wondering",
+"Use two or three questions from the next page. Accept every answer. Thank, do not correct."
+],
+[
+"23–30",
+"Practice",
+"Hand on chest, find the stone. Together: “I made a mistake. I am not a mistake. I can make it better.”"
+],
+[
+"30–40",
+"Artbook",
+"Tear a paper shape, then mend it together with gold tape while “I Am Not My Mistake” plays."
+],
+[
+"40–45",
+"Close",
+"Each person names one thing they will mend tomorrow. Sing the chorus once more."
+]
+],
+"adapt": [
+"Ages 4–6: skip the writing; act the story out; keep to 25 minutes.",
+"Ages 7–10: add a “brave truth” round: pass a shell, anyone may share a mistake or pass.",
+"Teens and adults: use the five-step alchemy and the question “What am I still hiding, and what would mending it ask of me?”",
+"One to one: let the child choose which Meta Pet they are today. Follow, do not lead.",
+"Passing is always allowed. Nobody is asked to confess anything in front of a group."
+],
+"q_story": [
+"Why did Healer hide the pieces?",
+"What did the hard little voice say?",
+"What did Panacea say about mistakes?",
+"What did the crab do when it heard the truth?"
+],
+"q_us": [
+"Where do you feel it when you have done something wrong?",
+"What helps you tell the truth?",
+"What does a real sorry sound like?",
+"What have you mended?"
+],
+"help": "“Thank you for telling me.” · “You made a mistake; you are not a mistake.” · “How could we fix it?” · “Let's do it together.”",
+"hurt": "“Bad boy / bad girl.” · “How could you?” · forced, empty sorries · punishing a child who told the truth.",
+"guide": "A Universal Panacea",
+"do": [
+"Sit down at their level.",
+"Offer your own small mistake first.",
+"Thank the truth before anything else.",
+"Name the deed, not the child.",
+"Mend together, with your hands."
+],
+"avoid": [
+"Forcing a confession or a sorry.",
+"Shaming, labelling or lecturing.",
+"Public correction or behaviour charts.",
+"Turning the session into a lesson or a moral.",
+"Fixing it for the child instead of with them."
+],
+"safe": [
+"This is an educational, preventive activity, not therapy. If a child discloses harm, bullying or abuse, listen, thank them, do not promise secrecy, and follow your organisation's safeguarding procedure the same day.",
+"Seek specialist advice for a child who seems crushed by guilt, keeps punishing themselves, or hides and lies out of fear for more than two weeks."
+],
+"after": [
+"Send the Workbook home with the QR codes.",
+"Start a gold jar: a golden star each time someone tells the truth about a mistake.",
+"Note which children stayed silent or acted out most, and offer a quiet word later.",
+"Next tale: 12 · The Map That Ran Out, about not knowing what comes next."
+],
+"why": [
+"Guilt that moves us to repair. In a study with 126 children, three-year-olds who believed they had caused a mishap repaired more than when they merely saw it happen; two-year-olds did not yet distinguish (Vaish et al., 2016). Preschoolers with high guilt and few repair skills were at greater risk of depression in adolescence, so the tale does not stop at feeling sorry: it ends with paws in the sand, mending (Donohue et al., 2020). Across 60 samples, warmer parent–child relationships went with more adaptive guilt and less shame (van Eickels et al., 2025), and from age five children forgive more readily when someone shows real remorse (Oostenbroek & Vaish, 2019).",
+"Stories plus emotion talk. Reviews of shared book reading report gains in young children's emotion knowledge when adults talk about feelings during the story; coaching parents in emotion talk improves children's emotional competence (g = 0.44), and universal school-based social and emotional learning improves skills and behaviour (Schapira & Grazzani, 2025; England-Mason et al., 2023; Cipriano et al., 2023).",
+"What is ours. The Six Wounds, the emotion families, the 64 Shadows and the place of this tale among them come from the Integrative Emotional Alchemy Framework (Gallardo, 2026). It is a hypothesis-and-theory framework; this tale and booklet have not been tested in a trial, and we say so. The correlations above are small (r between .11 and .17)."
+],
+"refs": [
+"Cipriano, C., et al. (2023). The state of evidence for social and emotional learning: A contemporary meta-analysis of universal school-based SEL interventions. Child Development, 94(5), 1181–1204. doi:10.1111/cdev.13968",
+"Donohue, M. R., Tillman, R., & Luby, J. (2020). Reparative prosocial behavior difficulties across childhood predict poorer social functioning and depression in adolescence. Journal of Abnormal Child Psychology, 48(8), 1077–1088. doi:10.1007/s10802-020-00646-3",
+"England-Mason, G., et al. (2023). Emotion socialization parenting interventions targeting emotional competence in young children: A systematic review and meta-analysis of randomized controlled trials. Clinical Psychology Review, 100, 102252. doi:10.1016/j.cpr.2023.102252",
+"Gallardo, L. M. (2026). From wound to essence: A hypothesis and theory article proposing the Integrative Emotional Alchemy Framework. Frontiers in Psychology, 17, 1933416. doi:10.3389/fpsyg.2026.1933416",
+"Oostenbroek, J., & Vaish, A. (2019). The emergence of forgiveness in young children. Child Development, 90(6), 1969–1986. doi:10.1111/cdev.13069",
+"Schapira, R., & Grazzani, I. (2025). Shared book reading and promoting social and emotional competences in educational settings: A narrative review. Frontiers in Psychology, 16, 1622536. doi:10.3389/fpsyg.2025.1622536",
+"Vaish, A., Carpenter, M., & Tomasello, M. (2016). The early emergence of guilt-motivated prosocial behavior. Child Development, 87(6), 1772–1782. doi:10.1111/cdev.12628",
+"van Eickels, R. L., Siegel, M., Juhasz, A. J., & Zemp, M. (2025). The parent–child relationship and child shame and guilt: A meta-analytic systematic review. Child Development, 96(3), 907–929. doi:10.1111/cdev.14212"
+]
+},
+"t12": {
+"n": 12,
+"title": "The Map That Ran Out",
+"topic": "uncertainty, not knowing, and turning “I don't know” into “I wonder”",
+"min": "five",
+"body": "Hand on your tummy, where it feels tight or wobbly.",
+"cover_sub": "When we don't know what comes next: the tight tummy, the little circle we swim in, and the wonder that lights the dark.",
+"feeling_t": "Uncertainty: “I don't know, so I won't go”",
+"feeling_p": "When tomorrow is new, our tummy can feel tight. That's alright: it is just a feeling saying “something new is coming”. The shadow is the voice that says, “I don't know, so I won't go,” or “I'll pretend I know.”",
+"sge": [
+[
+"Inadequacy. “I'm not ready. I don't know enough.” I swim the same little circle.",
+"Resourcefulness. I take one small stroke with what I have, and I ask.",
+"Wisdom. The wisest owls are not the ones who know everything. They keep wondering."
+]
+],
+"recap": [
+"In the tale, The Wonder of Uncertainty swims the same paths every day, map in fin, until the map runs out at the end of the bay. Its tummy goes tight: “I'm not ready.” So it turns around and swims a smaller and smaller circle, saying “Nothing has changed.”",
+"Reaching the Peak glides down and admits: “Me neither! Every great journey starts with ‘I don't know’.” They change it a tiny bit: “I wonder.” Each “I wonder” lights a small light in the deep. A dark shape turns out to be an old, sleepy turtle, and Aurora, who never knows which colour comes next, paints the sky."
+],
+"wounds": "In Luis Miguel Gallardo's tables, the shadow Inadequacy sits in the shame family, fed by the wound of Shame, with fear of rejection beside it. Uncertainty belongs to the surprise family and the wound of Denial: pretending nothing has changed. Its essence is wonder.",
+"research": "Finding uncertainty hard to bear goes together with more worry in children, but it is normal and often eases with age. Curious children feel happier when things are unknown, and children want to learn most when they know a little, not nothing and not everything. Vast nature, like the sea and the sky, wakes up awe.",
+"story_p": [
+"Along a golden shore, where the waves fold over like blankets, lives a round, wise-looking creature with an owl's face, a whale's tail and fins like shining oyster shells: The Wonder of Uncertainty. Wonder has a map, with every rock, every shell and every wave of the bay. Splash, turn, splash. Until one morning Wonder swims to the very end of the bay, and the map runs out. Beyond the last line there is only blue, and mist.",
+"Wonder's tummy goes tight. “I'm not ready. I don't know enough.” So Wonder turns around, very fast: “Nothing has changed. I know this.” And swims the same little circle, again and again. But the circle keeps getting smaller, and the tight feeling keeps getting bigger.",
+"From high above, on bright pink wings, comes Reaching the Peak. “What's beyond the map?” “Of course I know! ... No. I don't.” Peak laughs, kindly. “Me neither! Isn't that wonderful? Let's change it a tiny bit. Not ‘I don't know’, but ‘I wonder’.” They dive into the sea with no drawings, and each time Wonder says “I wonder”, a small light switches on in the deep. A big dark shape glides closer: “We only need the next little stroke. Let's look, slowly.” It is an old, sleepy sea turtle, carrying moonlight on its shell.",
+"Up they go, higher than the clouds, where Aurora dances on the edge of the world, painting the sky green, pink and violet. “How do you know which colour comes next?” “I don't. That's why every night is new.” At dawn Wonder draws the new places on the map, and leaves a big empty space at the end, on purpose: “That's for tomorrow's wonders.” The tight feeling has turned into a tickle. The tickle of a question."
+],
+"quote": "“You don't have to know. You just have to wonder.”",
+"friends": [
+[
+"48",
+"The Wonder of Uncertainty",
+"Inadequacy",
+"Resourcefulness",
+"Wisdom",
+"Swims in circles when its map runs out, until “I don't know” becomes “I wonder”."
+],
+[
+"63",
+"Reaching the Peak",
+"Doubt",
+"Inquiry",
+"Truth",
+"Doesn't know either, and teaches Wonder to ask, one stroke at a time."
+],
+[
+"64",
+"Aurora",
+"Confusion",
+"Imagination",
+"Illumination",
+"Paints the sky every night without a map: “That's why every night is new.”"
+]
+],
+"practice_t": "“I wonder...”",
+"practice": [
+"Think of something new that is coming: a place, a person, a day.",
+"Put your hand on your tummy, where the tickle is. Say hello to it.",
+"Breathe in... and out.",
+"Say three “I wonders” about tomorrow: “I wonder who I'll meet. I wonder what I'll learn. I wonder what will make me laugh.”",
+"Tomorrow: take one small step, and ask one question."
+],
+"grownup": [
+"Don't promise what you can't know (“It will be perfect!”), and don't rush to remove every unknown. Name the feeling, then plan one small next step together.",
+"Model it out loud: “I don't know either. I wonder what we'll find.” Your curiosity is the map the child borrows."
+],
+"draw": "Draw the little circle Wonder swam in, and then the big blue sea beyond it.",
+"qs": [
+"What new thing is coming for you? Draw it.",
+"What is one thing you already know, and one thing you wonder about it?",
+"Draw your own map, and leave an empty space for tomorrow's wonders."
+],
+"talk": [
+"Why did the circle keep getting smaller?",
+"What changed when Wonder said “I wonder” instead of “I don't know”?",
+"What was the big dark shape, really?"
+],
+"colour_name": "The Wonder of Uncertainty",
+"colour_p": "Give Wonder its turquoise feathers and shining oyster fins, and fill the deep sea around it with little lights.",
+"colour_back": "Then draw, on the back of the page, one thing you wonder about tomorrow.",
+"family": "surprise",
+"tonight": "Watch the tale again and sing “I Wonder”. Songs carry a practice into the body.",
+"week": "Keep a family “I wonder” jar: write one wonder a day on a slip of paper, and open them together at the weekend.",
+"song": "I Wonder",
+"gd_feeling": "Uncertainty that turns into avoiding or pretending: “I don't know, so I won't go”, or “I'll pretend I know.” Its medicine is curiosity and one small step.",
+"materials": "The tale (~5 min), the song, one Workbook & Artbook per person, colours, a large sheet of paper for a shared map.",
+"takehome": [
+"Recognise the body signal of uncertainty: a tight or wobbly tummy.",
+"Know that the feeling is normal and can be carried.",
+"Turn “I don't know” into “I wonder”.",
+"Take one small step, not the whole journey.",
+"Leave space for good surprises."
+],
+"system": [
+"Six Wounds: the shadow Inadequacy is in the shame family, wound of Shame, with fear of rejection beside it; uncertainty belongs to the surprise family and the wound of Denial. Meta Pets: 48 Inadequacy → Resourcefulness → Wisdom; 63 Doubt → Inquiry → Truth; 64 Confusion → Imagination → Illumination.",
+"ITM: the tale and practice are stage 2, Conscious Recognition; the shared map opens stage 3, Gift Discovery. FP20: it trains above all attention to the present moment and cognitive freedom, loosening the story “I must know first”. Deep roots belong in one-to-one work with a trained professional."
+],
+"plan": [
+[
+"0–5",
+"Arrive",
+"Sit in a circle. One slow breath out together. Agree the rule: every feeling is welcome here, and nobody has to speak."
+],
+[
+"5–8",
+"Go first",
+"Tell about something new you didn't know how it would go: how your tummy felt, and what you found."
+],
+[
+"8–15",
+"The tale",
+"Watch it or read the story page aloud. Do not explain it afterwards. Let a moment of quiet land."
+],
+[
+"15–23",
+"Wondering",
+"Use two or three questions from the next page. Accept every answer. Thank, do not correct."
+],
+[
+"23–30",
+"Practice",
+"Hand on tummy, find the tickle. Each person says three “I wonders” about tomorrow."
+],
+[
+"30–40",
+"Artbook",
+"Draw a shared map together while “I Wonder” plays, and leave a big empty space at the edge."
+],
+[
+"40–45",
+"Close",
+"Each person writes or draws one wonder in the empty space. Sing the chorus once more."
+]
+],
+"adapt": [
+"Ages 4–6: skip the writing; play the story with bodies and a blue cloth for the sea; keep to 25 minutes.",
+"Ages 7–10: add a “mystery box” round: guess what is inside with “I wonder” questions before opening it.",
+"Teens and adults: use the five-step alchemy and the question “Where am I swimming in circles, and what is my next small stroke?”",
+"One to one: let the child choose which Meta Pet they are today. Follow, do not lead.",
+"Passing is always allowed. Nobody is asked to share a worry in front of a group."
+],
+"q_story": [
+"Why did Wonder turn around so fast?",
+"What happened to the circle?",
+"What did Peak say about “I don't know”?",
+"What did Wonder leave at the end of the map?"
+],
+"q_us": [
+"When does your tummy feel tight about something new?",
+"What do you do when you don't know?",
+"Who helps you take the first step?",
+"What is one thing you wonder about tomorrow?"
+],
+"help": "“It's okay not to know.” · “What do you wonder about it?” · “What's one small step?” · “Let's find out together.”",
+"hurt": "“There's nothing to be scared of.” · “Stop worrying.” · promising it will be perfect · deciding everything for the child.",
+"guide": "Reaching the Peak",
+"do": [
+"Sit down at their level.",
+"Share your own “I don't know” first.",
+"Name the feeling without fixing it.",
+"Break the unknown into one small step.",
+"Be curious out loud."
+],
+"avoid": [
+"Forcing anyone to speak.",
+"False promises about what will happen.",
+"Rushing to remove every uncertainty.",
+"Turning the session into a lesson or a moral.",
+"Comparing brave children with worried ones."
+],
+"safe": [
+"This is an educational, preventive activity, not therapy. If a child discloses harm, bullying or abuse, listen, thank them, do not promise secrecy, and follow your organisation's safeguarding procedure the same day.",
+"Seek specialist advice when worry about the unknown stops a child from going to school, sleeping or playing, or lasts more than two weeks."
+],
+"after": [
+"Send the Workbook home with the QR codes.",
+"Keep the shared map on the wall, with its empty space, and add one wonder a day.",
+"Note which children stayed silent or acted out most, and offer a quiet word later.",
+"Next tale: back to 1 · The Bread That Was Enough, to close the circle with gratitude."
+],
+"why": [
+"Not knowing, and wondering. Across 31 studies, finding uncertainty hard to bear was strongly linked with anxiety and worry in children and adolescents (Osmanağaoğlu et al., 2018). Followed from ages 3 to 10, preschoolers who found uncertainty harder had more generalised anxiety, yet their anxiety tended to fall over time, so the tale treats the tight tummy as normal, not as a danger (Ryan et al., 2025). Under uncertainty, more curious 8–12-year-olds reported feeling happier (Ryan et al., 2024); preschoolers seek information most when they know a little (Wang et al., 2021); and vast nature awakens awe and the wish to explore in 4–9-year-olds (O'Bi & Yang, 2024).",
+"Stories plus emotion talk. Reviews of shared book reading report gains in young children's emotion knowledge when adults talk about feelings during the story; coaching parents in emotion talk improves children's emotional competence (g = 0.44), and universal school-based social and emotional learning improves skills and behaviour (Schapira & Grazzani, 2025; England-Mason et al., 2023; Cipriano et al., 2023).",
+"What is ours. The Six Wounds, the emotion families, the 64 Shadows and the place of this tale among them come from the Integrative Emotional Alchemy Framework (Gallardo, 2026). It is a hypothesis-and-theory framework; this tale and booklet have not been tested in a trial, and we say so."
+],
+"refs": [
+"Cipriano, C., et al. (2023). The state of evidence for social and emotional learning: A contemporary meta-analysis of universal school-based SEL interventions. Child Development, 94(5), 1181–1204. doi:10.1111/cdev.13968",
+"England-Mason, G., et al. (2023). Emotion socialization parenting interventions targeting emotional competence in young children: A systematic review and meta-analysis of randomized controlled trials. Clinical Psychology Review, 100, 102252. doi:10.1016/j.cpr.2023.102252",
+"Gallardo, L. M. (2026). From wound to essence: A hypothesis and theory article proposing the Integrative Emotional Alchemy Framework. Frontiers in Psychology, 17, 1933416. doi:10.3389/fpsyg.2026.1933416",
+"O'Bi, A., & Yang, F. (2024). Seeing awe: How children perceive awe-inspiring visual experiences. Child Development, 95. doi:10.1111/cdev.14069",
+"Osmanağaoğlu, N., Creswell, C., & Dodd, H. F. (2018). Intolerance of uncertainty, anxiety, and worry in children and adolescents: A meta-analysis. Journal of Affective Disorders, 225, 80–90. doi:10.1016/j.jad.2017.07.035",
+"Ryan, Z. J., Dodd, H. F., & FitzGibbon, L. (2024). Uncertain world: How children's curiosity and intolerance of uncertainty relate to their behaviour and emotion under uncertainty. Quarterly Journal of Experimental Psychology, 78, 842–860. doi:10.1177/17470218241252651",
+"Ryan, Z. J., Rayson, H., Morriss, J., & Dodd, H. F. (2025). Does intolerance of uncertainty predict child generalised anxiety? A longitudinal study. Journal of Anxiety Disorders, 112, 103004. doi:10.1016/j.janxdis.2025.103004",
+"Schapira, R., & Grazzani, I. (2025). Shared book reading and promoting social and emotional competences in educational settings: A narrative review. Frontiers in Psychology, 16, 1622536. doi:10.3389/fpsyg.2025.1622536",
+"Wang, J. J., Yang, Y., Macias, C., & Bonawitz, E. (2021). Children with more uncertainty in their intuitive theories seek domain-relevant information. Psychological Science, 32(7), 1147–1156. doi:10.1177/0956797621994230"
+]
+}
+}
