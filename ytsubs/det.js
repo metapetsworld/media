@@ -1,0 +1,14 @@
+window.__sl=ms=>new Promise(r=>setTimeout(r,ms));
+window.__V=e=>e.getClientRects().length>0;
+window.__M=await (await fetch('https://raw.githubusercontent.com/metapetsworld/media/main/ytsubs/film88_meta.json?t='+Date.now())).json();
+const setTB=(i,txt)=>{const tb=[...document.querySelectorAll('#textbox[contenteditable]')][i];tb.focus();document.execCommand('selectAll',false,null);document.execCommand('insertText',false,txt);tb.dispatchEvent(new Event('input',{bubbles:true}));return tb.innerText.length;};
+const pick=async(sel,re)=>{const c=[...document.querySelectorAll(sel)].filter(__V).pop();if(!c)return 'no '+sel;(c.querySelector('#trigger')||c).click();await __sl(1200);const it=[...document.querySelectorAll('tp-yt-paper-item')].filter(e=>__V(e)&&re.test(e.innerText.trim()))[0];if(!it){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await __sl(500);return 'noitem '+re;}it.click();await __sl(900);return c.innerText.replace(/\s+/g,' ').trim();};
+const byLabel=label=>[...document.querySelectorAll('ytcp-form-select')].filter(e=>__V(e)&&e.innerText.replace(/\s+/g,' ').trim().startsWith(label));
+window.__all=async(l,langRe)=>{const R=[];const m=__M[l];R.push('t'+setTB(0,m.title));await __sl(400);R.push('d'+setTB(1,m.desc));await __sl(400);
+const r=document.querySelector('tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_MFK]');r.click();await __sl(800);R.push('mfk='+r.getAttribute('aria-checked'));
+const mm=[...document.querySelectorAll('ytcp-button,button')].filter(b=>__V(b)&&b.innerText.trim()==='Mostrar más')[0];if(mm){mm.click();await __sl(2000);}
+for(const lab of ['Idioma del vídeo','Idioma del título y de la descripción']){const c=byLabel(lab).pop();if(!c){R.push('no '+lab);continue;}(c.querySelector('#trigger')||c).click();await __sl(1200);const it=[...document.querySelectorAll('tp-yt-paper-item')].filter(e=>__V(e)&&langRe.test(e.innerText.trim()))[0];if(it){it.click();await __sl(900);}else{document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await __sl(500);}R.push(c.innerText.replace(/\s+/g,' ').trim());}
+R.push(await pick('ytcp-form-select#category',/^Cine y animaci/));
+const inp=document.querySelector('ytcp-free-text-chip-bar input');if(inp){inp.focus();for(const t of ['Unlocking Your Light Within','Meta Pets','Felicia','animated musical','family film','World Happiness Foundation','Luis Miguel Gallardo',l==='es'?'Despertando Tu Luz Interior':(l==='pt'?'filme musical':(l==='hi'?'हिंदी':'emotional learning'))]){document.execCommand('insertText',false,t);inp.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true}));await __sl(200);}}
+const s=[...document.querySelectorAll('ytcp-button')].filter(b=>__V(b)&&b.innerText.trim()==='Guardar')[0];s.click();await __sl(6000);R.push('saved='+s.hasAttribute('disabled'));return R.join(' | ');};
+'ok'
