@@ -1,0 +1,58 @@
+# Copies files listed in a text file (one path per line) from a public base URL to the Bunny storage
+# zone "metapets-media", under a prefix, without keeping them in this repository.
+# Used to move the site's streams from Supabase storage (meta-pets-audio/site/<path>) to Bunny (site/<path>).
+# Run: gh workflow run bunny-mirror.yml -f list=mirror/site-media.txt
+# Needs the secret BUNNY_STORAGE_KEY (never printed).
+name: Mirror URLs to Bunny storage
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        description: "File in this repo with one path per line"
+        required: true
+        default: "mirror/site-media.txt"
+      src_base:
+        description: "Base URL the paths are read from"
+        required: true
+        default: "https://inyucejpfmaojaftolso.supabase.co/storage/v1/object/public/meta-pets-audio/site"
+      dest_prefix:
+        description: "Folder in the storage zone"
+        required: true
+        default: "site"
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mirror
+        env:
+          KEY: ${{ secrets.BUNNY_STORAGE_KEY }}
+          ZONE: metapets-media
+          HOST: storage.bunnycdn.com
+          LIST: ${{ inputs.list }}
+          SRC: ${{ inputs.src_base }}
+          DEST: ${{ inputs.dest_prefix }}
+        run: |
+          set -uo pipefail
+          if [ -z "${KEY}" ]; then echo "BUNNY_STORAGE_KEY is not set"; exit 1; fi
+          ok=0; skip=0; fail=0
+          tmp=$(mktemp)
+          while IFS= read -r p || [ -n "$p" ]; do
+            [ -z "$p" ] && continue
+            dest="${DEST}/${p}"
+            len=$(curl -sI -H "AccessKey: ${KEY}" "https://${HOST}/${ZONE}/${dest}" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}')
+            if ! curl -sfL --retry 3 -o "$tmp" "${SRC}/${p}"; then fail=$((fail+1)); echo "download failed $p"; continue; fi
+            size=$(stat -c %s "$tmp")
+            if [ -n "$len" ] && [ "$len" = "$size" ]; then skip=$((skip+1)); continue; fi
+            sum=$(sha256sum "$tmp" | cut -d' ' -f1 | tr a-f A-F)
+            code=0
+            for try in 1 2 3; do
+              code=$(curl -s -o /dev/null -w "%{http_code}" -X PUT -H "AccessKey: ${KEY}" -H "Checksum: ${sum}" -H "Content-Type: application/octet-stream" --data-binary @"$tmp" "https://${HOST}/${ZONE}/${dest}")
+              [ "$code" = "201" ] && break
+              sleep 3
+            done
+            if [ "$code" = "201" ]; then ok=$((ok+1)); else fail=$((fail+1)); echo "upload failed $p ($code)"; fi
+          done < "$LIST"
+          echo "uploaded=$ok skipped=$skip failed=$fail"
+          [ "$fail" = "0" ]
