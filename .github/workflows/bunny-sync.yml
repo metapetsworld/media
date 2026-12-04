@@ -1,0 +1,59 @@
+# Copies folders of this repository to the Bunny storage zone "metapets-media" (served by
+# https://metapets-media.b-cdn.net), keeping the same paths. Run it by hand from the Actions tab
+# or with `gh workflow run bunny-sync.yml -f paths="training cards"`.
+# Needs the repository (or organisation) secret BUNNY_STORAGE_KEY: Bunny → Storage →
+# metapets-media → FTP & API Access → Password. The key never appears in logs.
+name: Sync to Bunny storage
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "Folders to copy, separated by spaces"
+        required: true
+        default: "training cards songs podcast"
+      only_missing:
+        description: "Skip files that already exist with the same size"
+        required: false
+        default: "true"
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Upload
+        env:
+          KEY: ${{ secrets.BUNNY_STORAGE_KEY }}
+          ZONE: metapets-media
+          HOST: storage.bunnycdn.com
+          PATHS: ${{ inputs.paths }}
+          ONLY_MISSING: ${{ inputs.only_missing }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEY}" ]; then echo "BUNNY_STORAGE_KEY is not set"; exit 1; fi
+          ok=0; skip=0; fail=0
+          for p in $PATHS; do
+            [ -e "$p" ] || { echo "missing folder $p"; continue; }
+            while IFS= read -r -d '' f; do
+              size=$(stat -c %s "$f")
+              if [ "$ONLY_MISSING" = "true" ]; then
+                remote=$(curl -s -o /dev/null -w "%{http_code} %{size_download}" -r 0-0 -H "AccessKey: ${KEY}" "https://${HOST}/${ZONE}/${f}" || true)
+                code=${remote%% *}
+                if [ "$code" = "206" ] || [ "$code" = "200" ]; then
+                  len=$(curl -sI -H "AccessKey: ${KEY}" "https://${HOST}/${ZONE}/${f}" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}')
+                  if [ "$len" = "$size" ]; then skip=$((skip+1)); continue; fi
+                fi
+              fi
+              sum=$(sha256sum "$f" | cut -d' ' -f1 | tr a-f A-F)
+              for try in 1 2 3; do
+                code=$(curl -s -o /dev/null -w "%{http_code}" -X PUT -H "AccessKey: ${KEY}" -H "Checksum: ${sum}" -H "Content-Type: application/octet-stream" --data-binary @"$f" "https://${HOST}/${ZONE}/${f}")
+                [ "$code" = "201" ] && break
+                sleep 3
+              done
+              if [ "$code" = "201" ]; then ok=$((ok+1)); else fail=$((fail+1)); echo "failed $f ($code)"; fi
+            done < <(find "$p" -type f ! -name '.*' -print0)
+          done
+          echo "uploaded=$ok skipped=$skip failed=$fail"
+          [ "$fail" = "0" ]
