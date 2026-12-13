@@ -19,6 +19,10 @@ on:
         description: "Folder in the storage zone"
         required: true
         default: "site"
+      referer:
+        description: "Referer header for sources that only serve allowed sites (e.g. the Stream library), empty for none"
+        required: false
+        default: ""
 jobs:
   mirror:
     runs-on: ubuntu-latest
@@ -33,6 +37,7 @@ jobs:
           LIST: ${{ inputs.list }}
           SRC: ${{ inputs.src_base }}
           DEST: ${{ inputs.dest_prefix }}
+          REF: ${{ inputs.referer }}
         run: |
           set -uo pipefail
           if [ -z "${KEY}" ]; then echo "BUNNY_STORAGE_KEY is not set"; exit 1; fi
@@ -42,7 +47,7 @@ jobs:
             [ -z "$p" ] && continue
             dest="${DEST}/${p}"
             len=$(curl -sI -H "AccessKey: ${KEY}" "https://${HOST}/${ZONE}/${dest}" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}')
-            if ! curl -sfL --retry 3 -o "$tmp" "${SRC}/${p}"; then fail=$((fail+1)); echo "download failed $p"; continue; fi
+            if ! curl -sfL --retry 3 ${REF:+-H "Referer: ${REF}"} -o "$tmp" "${SRC}/${p}"; then fail=$((fail+1)); echo "download failed $p"; continue; fi
             size=$(stat -c %s "$tmp")
             if [ -n "$len" ] && [ "$len" = "$size" ]; then skip=$((skip+1)); continue; fi
             sum=$(sha256sum "$tmp" | cut -d' ' -f1 | tr a-f A-F)
