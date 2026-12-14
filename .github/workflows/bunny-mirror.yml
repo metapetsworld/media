@@ -2,6 +2,7 @@
 # zone "metapets-media", under a prefix, without keeping them in this repository.
 # Used to move the site's streams from Supabase storage (meta-pets-audio/site/<path>) to Bunny (site/<path>).
 # Run: gh workflow run bunny-mirror.yml -f list=mirror/site-media.txt
+# A line can be "source|destination" to store a file under another name (e.g. a Stream original as tNN-xx.mp4).
 # Needs the secret BUNNY_STORAGE_KEY (never printed).
 name: Mirror URLs to Bunny storage
 on:
@@ -45,7 +46,9 @@ jobs:
           tmp=$(mktemp)
           while IFS= read -r p || [ -n "$p" ]; do
             [ -z "$p" ] && continue
-            dest="${DEST}/${p}"
+            # A line may be "source|destination" to store the file under another name.
+            if [[ "$p" == *"|"* ]]; then name="${p#*|}"; p="${p%%|*}"; else name="$p"; fi
+            dest="${DEST}/${name}"
             len=$(curl -sI -H "AccessKey: ${KEY}" "https://${HOST}/${ZONE}/${dest}" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}')
             if ! curl -sfL --retry 3 ${REF:+-H "Referer: ${REF}"} -o "$tmp" "${SRC}/${p}"; then fail=$((fail+1)); echo "download failed $p"; continue; fi
             size=$(stat -c %s "$tmp")
