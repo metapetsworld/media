@@ -17,6 +17,10 @@ on:
         description: "Languages, separated by spaces"
         required: true
         default: "en es pt hi fr it de zh ko"
+      suffix:
+        description: "Added to the language folder (for example -2) when a corrected video must not be served from the cache"
+        required: false
+        default: ""
 jobs:
   list:
     runs-on: ubuntu-latest
@@ -55,6 +59,7 @@ jobs:
           [[ "$T" =~ ^[0-9]{2}$ ]]
           cd "tales/t$T/render/$L"
           O="$GITHUB_WORKSPACE/out"; mkdir -p "$O"
+          sed -n "s/^file '\\(.*\\)'$/\\1/p" l.txt | sort -u | while read -r f; do [ -s "$f" ] || { echo "missing shot $f"; exit 1; }; done
           ffmpeg -nostdin -v error -y -f concat -safe 0 -i l.txt -i a.m4a \
             -filter_complex "[0:v]fps=24,format=yuv420p,split=3[a][b][c];[b]scale=1280:-2:flags=lanczos[b1];[c]scale=854:-2:flags=lanczos[c1]" \
             -map "[a]" -map 1:a -map "[b1]" -map 1:a -map "[c1]" -map 1:a \
@@ -69,14 +74,14 @@ jobs:
           ffmpeg -nostdin -v error -y -i "$O/720p/index.m3u8" -c copy -bsf:a aac_adtstoasc -movflags +faststart "$O/720p.mp4"
           python3 - "$O/720p.mp4" t.json <<'P'
           import json,subprocess,sys
-          d=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",sys.argv[1]])); t=json.load(open(sys.argv[2]))["tot"]
+          d=min(float(x) for x in subprocess.check_output(["ffprobe","-v","error","-show_entries","stream=duration","-of","csv=p=0",sys.argv[1]]).split()); t=json.load(open(sys.argv[2]))["tot"]
           print("length",d,"expected",t); sys.exit(abs(d-t)>0.6)
           P
           cat "$O/master.m3u8"; du -sh "$O"/*
       - name: Upload
         env:
           KEY: ${{ secrets.BUNNY_STORAGE_KEY }}
-          DEST: metapets-media/site/tales/video/t${{ inputs.tale }}/${{ matrix.lang }}
+          DEST: metapets-media/site/tales/video/t${{ inputs.tale }}/${{ matrix.lang }}${{ inputs.suffix }}
         run: |
           set -euo pipefail
           [ -n "${KEY}" ] || { echo "BUNNY_STORAGE_KEY is not set"; exit 1; }
