@@ -20,8 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
+      # Only the folders asked for are downloaded: the whole repository is several gigabytes.
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout: .github
           lfs: true
       - name: Upload
         env:
@@ -33,6 +36,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${KEY}" ]; then echo "BUNNY_STORAGE_KEY is not set"; exit 1; fi
+          # shellcheck disable=SC2086
+          git sparse-checkout set --no-cone $(for p in $PATHS; do echo "/$p"; done)
           ok=0; skip=0; fail=0
           for p in $PATHS; do
             [ -e "$p" ] || { echo "missing folder $p"; continue; }
