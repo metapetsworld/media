@@ -3,6 +3,7 @@
 Same method as _trabajo_cuentos/maestro.py on the Mac."""
 import cv2,sys,os,glob,subprocess,numpy as np
 from concurrent.futures import ProcessPoolExecutor
+import multiprocessing as mp
 C,D,I,N=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); W,HH=1920,1080
 def uno(f):
     cv2.setNumThreads(1); l=os.path.basename(f)[:-4]; out=f'{D}/{l}.mp4'; tmp=f'{D}/{l}.tmp.mp4'
@@ -27,5 +28,5 @@ def uno(f):
         pr,pg=im,g; n+=1
     q.stdin.write(pr.tobytes()*3); q.stdin.close(); assert q.wait()==0; os.replace(tmp,out); return l,n
 os.makedirs(D,exist_ok=True)
-with ProcessPoolExecutor(os.cpu_count()) as ex:
+with ProcessPoolExecutor(os.cpu_count(),mp_context=mp.get_context("fork")) as ex:
     for x in ex.map(uno,sorted(glob.glob(f'{C}/*.mp4'))[I::N]): print(*x,flush=True)
