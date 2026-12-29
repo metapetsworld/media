@@ -1,0 +1,135 @@
+# Encodes the videos of a Felicia's Tale for the site from its shots, cut so that no shot is repeated inside the tale
+# (December 2026; replaces the picture of the older tale-render.yml, the sound is the same).
+#   tales/tNN/render/clips/<shot>.mp4     the shots, 1080p, 24 pictures a second
+#   tales/tNN/render/<lang>/cut.json      the edit of each telling (made on the Mac by _trabajo_cuentos/cuento.py and web.py)
+#   tales/tNN/render/<lang>/a.m4a, t.json narration and song, and the length in seconds
+# Result in the Bunny storage zone "metapets-media": site/tales/video/tNN/<lang><suffix>/ (HLS 1080p, 720p, 480p and 720p.mp4).
+# A corrected video needs a new suffix: the CDN keeps the files of the old address.
+# Needs the secret BUNNY_STORAGE_KEY (never printed).
+name: Render a tale from its shots
+on:
+  workflow_dispatch:
+    inputs:
+      tale:
+        description: "Number of the tale"
+        required: true
+      langs:
+        description: "Languages, separated by spaces"
+        required: true
+        default: "en es pt hi fr it de zh ko"
+      suffix:
+        description: "Added to the language folder"
+        required: true
+        default: "-3"
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      langs: ${{ steps.l.outputs.langs }}
+    steps:
+      - id: l
+        env:
+          LANGS: ${{ inputs.langs }}
+        run: |
+          echo "langs=$(python3 -c 'import json,os,re; print(json.dumps([l for l in os.environ["LANGS"].split() if re.fullmatch("[a-z]{2}",l)]))')" >> "$GITHUB_OUTPUT"
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tales/t${{ inputs.tale }}/render/clips/
+            /tools/tales/
+      - name: Slow motion without repeated pictures
+        env:
+          T: ${{ inputs.tale }}
+          I: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          [[ "$T" =~ ^[0-9]{2}$ ]]
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q "opencv-python-headless>=4.9,<6" numpy
+          python3 tools/tales/masters.py "tales/t$T/render/clips" m "$I" 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.shard }}
+          path: m/
+          retention-days: 1
+          compression-level: 0
+  render:
+    needs: [list, shots]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: ${{ fromJson(needs.list.outputs.langs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tales/t${{ inputs.tale }}/render/${{ matrix.lang }}/
+            /tools/tales/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shots-*
+          path: m
+          merge-multiple: true
+      - name: Encode
+        env:
+          T: ${{ inputs.tale }}
+          L: ${{ matrix.lang }}
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          R="tales/t$T/render/$L"; O="$GITHUB_WORKSPACE/out"; mkdir -p "$O"
+          python3 tools/tales/cut.py m "$R/cut.json" p
+          ffmpeg -nostdin -v error -y -f concat -safe 0 -i p/l.txt -i "$R/a.m4a" \
+            -filter_complex "[0:v]fps=24,format=yuv420p,split=3[a][b][c];[b]scale=1280:-2:flags=lanczos[b1];[c]scale=854:-2:flags=lanczos[c1]" \
+            -map "[a]" -map 1:a -map "[b1]" -map 1:a -map "[c1]" -map 1:a \
+            -c:v libx264 -preset fast -profile:v high -g 48 -keyint_min 48 -sc_threshold 0 \
+            -crf:v:0 21 -maxrate:v:0 5000k -bufsize:v:0 10000k \
+            -crf:v:1 22 -maxrate:v:1 2400k -bufsize:v:1 4800k \
+            -crf:v:2 23 -maxrate:v:2 1000k -bufsize:v:2 2000k \
+            -c:a aac -b:a 160k -ar 48000 -ac 2 \
+            -f hls -hls_time 6 -hls_playlist_type vod -hls_flags independent_segments \
+            -var_stream_map "v:0,a:0,name:1080p v:1,a:1,name:720p v:2,a:2,name:480p" \
+            -master_pl_name master.m3u8 -hls_segment_filename "$O/%v/%03d.ts" "$O/%v/index.m3u8"
+          ffmpeg -nostdin -v error -y -i "$O/720p/index.m3u8" -c copy -bsf:a aac_adtstoasc -movflags +faststart "$O/720p.mp4"
+          python3 - "$O/720p.mp4" "$R/t.json" <<'P'
+          import json,subprocess,sys
+          d=min(float(x) for x in subprocess.check_output(["ffprobe","-v","error","-show_entries","stream=duration","-of","csv=p=0",sys.argv[1]]).split()); t=json.load(open(sys.argv[2]))["tot"]
+          print("length",d,"expected",t); sys.exit(abs(d-t)>0.6)
+          P
+          cat "$O/master.m3u8"; du -sh "$O"/*
+      - name: Upload
+        env:
+          KEY: ${{ secrets.BUNNY_STORAGE_KEY }}
+          DEST: metapets-media/site/tales/video/t${{ inputs.tale }}/${{ matrix.lang }}${{ inputs.suffix }}
+        run: |
+          set -euo pipefail
+          [ -n "${KEY}" ] || { echo "BUNNY_STORAGE_KEY is not set"; exit 1; }
+          cd out
+          up() {
+            f="${1#./}"; sum=$(sha256sum "$f" | cut -d' ' -f1 | tr a-f A-F)
+            for try in 1 2 3 4; do
+              code=$(curl -s -o /dev/null -w "%{http_code}" -X PUT -H "AccessKey: ${KEY}" -H "Checksum: ${sum}" -H "Content-Type: application/octet-stream" --data-binary @"$f" "https://storage.bunnycdn.com/${DEST}/${f}" || true)
+              [ "$code" = "201" ] && return 0
+              sleep 3
+            done
+            echo "failed $f ($code)"; return 1
+          }
+          export -f up; export KEY DEST
+          # the playlists go last, so nobody opens a list whose pieces are not there yet
+          find . -name '*.ts' -o -name '*.mp4' | sort | xargs -P 8 -I{} bash -c 'up "$1"' _ {}
+          find . -name 'index.m3u8' | xargs -I{} bash -c 'up "$1"' _ {}
+          up ./master.m3u8
+          echo "uploaded $(find . -type f | wc -l) files"
